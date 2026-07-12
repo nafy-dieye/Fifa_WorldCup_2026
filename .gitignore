@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+db.sqlite3
+venv/
+.env
+predictor/ml_models/home_score_model.pkl
+predictor/ml_models/away_score_model.pkl

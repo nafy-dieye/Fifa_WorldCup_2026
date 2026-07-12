@@ -1,0 +1,620 @@
+:root {
+    --ink: #101413;
+    --muted: #66706a;
+    --paper: #f8f2df;
+    --paper-strong: #fff9e8;
+    --line: rgba(16, 20, 19, 0.14);
+    --field: #103e2b;
+    --field-dark: #08251b;
+    --lime: #c8ff4d;
+    --red: #ed4245;
+    --blue: #3c7dff;
+    --gold: #ffcb3d;
+    --shadow: 0 28px 70px rgba(4, 18, 13, 0.34);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    font-family: "IBM Plex Sans", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 16% 16%, rgba(200, 255, 77, 0.2), transparent 26rem),
+        radial-gradient(circle at 84% 10%, rgba(255, 203, 61, 0.18), transparent 24rem),
+        linear-gradient(135deg, var(--field-dark), var(--field) 54%, #124735);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.pitch-lines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    background:
+        linear-gradient(90deg, transparent calc(50% - 1px), #fff calc(50% - 1px), #fff calc(50% + 1px), transparent calc(50% + 1px)),
+        radial-gradient(circle at 50% 52%, transparent 0 9rem, #fff 9.05rem 9.2rem, transparent 9.25rem),
+        linear-gradient(#fff 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 4.5rem;
+}
+
+.site-header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 28px 0;
+    color: #fff;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-mark {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.72);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 1.35rem;
+}
+
+.brand-text {
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+.brand-year {
+    color: var(--lime);
+}
+
+.site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.9);
+    font: 700 0.78rem/1 "Space Mono", monospace;
+    text-transform: uppercase;
+}
+
+.page {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 28px 0 18px;
+}
+
+.messages,
+.errors {
+    padding: 0;
+    margin: 0 0 18px;
+    list-style: none;
+}
+
+.message,
+.errors li {
+    border: 1px solid rgba(237, 66, 69, 0.3);
+    border-radius: 8px;
+    padding: 12px 14px;
+    background: #fff2f2;
+    color: #a31317;
+    font-weight: 700;
+}
+
+.ticket {
+    display: grid;
+    grid-template-columns: 300px 28px 1fr;
+    min-height: 520px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+}
+
+.ticket-stub,
+.ticket-main {
+    padding: clamp(24px, 4vw, 44px);
+}
+
+.ticket-stub {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        linear-gradient(rgba(16, 20, 19, 0.86), rgba(16, 20, 19, 0.86)),
+        repeating-linear-gradient(45deg, #173d2e 0 10px, #24543f 10px 20px);
+    color: #fff;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: var(--red);
+    font: 700 0.78rem/1.2 "Space Mono", monospace;
+    text-transform: uppercase;
+}
+
+.stub-year {
+    margin: 0;
+    color: var(--lime);
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(4rem, 10vw, 6.8rem);
+    line-height: 0.95;
+}
+
+.stub-sub,
+.stub-note {
+    color: rgba(255, 255, 255, 0.76);
+    font-weight: 600;
+}
+
+.stub-divider {
+    width: 100%;
+    height: 1px;
+    margin: 28px 0;
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.ticket-perforation {
+    background:
+        radial-gradient(circle at 50% 0, transparent 0 13px, var(--paper) 13.5px) top / 28px 28px repeat-y,
+        radial-gradient(circle at 50% 100%, transparent 0 13px, var(--paper) 13.5px) bottom / 28px 28px repeat-y;
+    border-left: 1px dashed rgba(16, 20, 19, 0.22);
+    border-right: 1px dashed rgba(16, 20, 19, 0.22);
+}
+
+.ticket-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.58), transparent 52%),
+        var(--paper-strong);
+}
+
+.ticket-main h1,
+.matchup {
+    margin: 0;
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(3rem, 8vw, 6.3rem);
+    font-weight: 400;
+    line-height: 0.96;
+}
+
+.match-form {
+    margin-top: clamp(28px, 5vw, 52px);
+}
+
+.team-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 74px minmax(0, 1fr);
+    align-items: end;
+    gap: 20px;
+}
+
+.team-field {
+    min-width: 0;
+}
+
+.team-field label {
+    display: block;
+    margin: 0 0 8px;
+    color: var(--muted);
+    font: 700 0.78rem/1.2 "Space Mono", monospace;
+    text-transform: uppercase;
+}
+
+.team-field select {
+    width: 100%;
+    min-height: 58px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 0 16px;
+    background: #fffdf5;
+    color: var(--ink);
+    font: 700 1.05rem/1 "IBM Plex Sans", Arial, sans-serif;
+}
+
+.vs-badge {
+    display: grid;
+    width: 74px;
+    height: 74px;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 5px 5px 0 var(--ink);
+    font-family: "Anton", Impact, sans-serif;
+    font-size: 1.8rem;
+}
+
+.neutral-toggle {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    align-items: center;
+    gap: 12px;
+    margin: 26px 0;
+    cursor: pointer;
+}
+
+.neutral-toggle input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.toggle-track {
+    position: relative;
+    width: 52px;
+    height: 30px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+}
+
+.toggle-track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ink);
+    transition: transform 0.18s ease;
+}
+
+.neutral-toggle input:checked + .toggle-track {
+    background: var(--lime);
+}
+
+.neutral-toggle input:checked + .toggle-track::after {
+    transform: translateX(22px);
+}
+
+.toggle-label {
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.kickoff-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 58px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 0 22px;
+    background: var(--red);
+    color: #fff;
+    box-shadow: 5px 5px 0 var(--ink);
+    cursor: pointer;
+    font: 700 0.94rem/1 "Space Mono", monospace;
+    text-transform: uppercase;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.kickoff-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.kickoff-arrow {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 1.1rem;
+}
+
+.how-it-works {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    margin: 34px 0 0;
+    color: #fff;
+}
+
+.how-it-works ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.how-it-works li {
+    min-height: 142px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 8px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.09);
+    color: rgba(255, 255, 255, 0.82);
+    font-weight: 600;
+}
+
+.step-num {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--lime);
+    font: 700 1rem/1 "Space Mono", monospace;
+}
+
+.result-wrap {
+    width: min(920px, 100%);
+    margin: 0 auto;
+    border-radius: 8px;
+    padding: clamp(24px, 5vw, 54px);
+    background: var(--paper-strong);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.matchup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px 22px;
+}
+
+.matchup-vs {
+    color: var(--red);
+    font-size: 0.38em;
+}
+
+.neutral-note {
+    margin: 14px 0 32px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.scoreboard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 5vw, 46px);
+    margin: 20px 0 30px;
+}
+
+.scoreboard-team {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    min-width: min(220px, 34vw);
+}
+
+.scoreboard-name {
+    max-width: 100%;
+    margin: 0;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    font: 700 0.84rem/1.2 "Space Mono", monospace;
+    text-transform: uppercase;
+}
+
+.flip-digit {
+    display: grid;
+    width: clamp(96px, 18vw, 150px);
+    aspect-ratio: 1 / 1.05;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    background:
+        linear-gradient(transparent 49%, rgba(16, 20, 19, 0.22) 50%, transparent 51%),
+        #101413;
+    color: var(--lime);
+    box-shadow: 6px 6px 0 var(--gold);
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(4rem, 12vw, 7.8rem);
+    line-height: 1;
+}
+
+.scoreboard-sep {
+    color: var(--red);
+    font-family: "Anton", Impact, sans-serif;
+    font-size: clamp(2rem, 6vw, 4.5rem);
+}
+
+.winner-banner {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 28px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 12px 18px;
+    background: var(--lime);
+    box-shadow: 4px 4px 0 var(--ink);
+    font-weight: 700;
+}
+
+.proba-panel {
+    max-width: 700px;
+    margin: 0 auto 26px;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 20px;
+    background: #fffdf5;
+    text-align: left;
+}
+
+.proba-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 180px) 1fr 54px;
+    align-items: center;
+    gap: 14px;
+    min-height: 38px;
+    font-weight: 700;
+}
+
+.proba-label {
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.proba-track {
+    height: 14px;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: #eee6cf;
+}
+
+.proba-fill {
+    height: 100%;
+    border-radius: 999px;
+}
+
+.proba-home {
+    background: var(--blue);
+}
+
+.proba-draw {
+    background: var(--gold);
+}
+
+.proba-away {
+    background: var(--red);
+}
+
+.proba-value {
+    text-align: right;
+    font-family: "Space Mono", monospace;
+}
+
+.secondary {
+    background: var(--ink);
+    color: #fff;
+}
+
+.site-footer {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 30px 0 44px;
+    color: rgba(255, 255, 255, 0.72);
+    text-align: center;
+    font-weight: 600;
+}
+
+@media (max-width: 820px) {
+    .site-header {
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .ticket {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-perforation {
+        height: 24px;
+        border-top: 1px dashed rgba(16, 20, 19, 0.22);
+        border-bottom: 1px dashed rgba(16, 20, 19, 0.22);
+        border-left: 0;
+        border-right: 0;
+        background:
+            radial-gradient(circle at 0 50%, transparent 0 12px, var(--paper) 12.5px) left / 28px 24px repeat-x,
+            radial-gradient(circle at 100% 50%, transparent 0 12px, var(--paper) 12.5px) right / 28px 24px repeat-x;
+    }
+
+    .ticket-stub {
+        min-height: 260px;
+    }
+
+    .team-row {
+        grid-template-columns: 1fr;
+    }
+
+    .vs-badge {
+        justify-self: center;
+        width: 62px;
+        height: 62px;
+        font-size: 1.5rem;
+    }
+
+    .how-it-works {
+        grid-template-columns: 1fr;
+    }
+
+    .how-it-works ol {
+        grid-template-columns: 1fr;
+    }
+
+    .scoreboard {
+        gap: 12px;
+    }
+
+    .proba-row {
+        grid-template-columns: 1fr 48px;
+        gap: 8px 12px;
+    }
+
+    .proba-label {
+        grid-column: 1 / -1;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 520px) {
+    .site-header {
+        flex-direction: column;
+    }
+
+    .page,
+    .site-header,
+    .site-footer {
+        width: min(100% - 20px, 1120px);
+    }
+
+    .ticket-main h1,
+    .matchup {
+        font-size: clamp(2.5rem, 18vw, 4.2rem);
+    }
+
+    .scoreboard {
+        align-items: end;
+    }
+
+    .scoreboard-team {
+        min-width: 0;
+    }
+
+    .flip-digit {
+        width: clamp(78px, 28vw, 112px);
+    }
+}

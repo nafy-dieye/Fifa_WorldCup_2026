@@ -1,0 +1,121 @@
+{% extends "predictor/base.html" %}
+
+{% block content %}
+{% if result %}
+<section class="result-wrap">
+    <p class="eyebrow">Pronostic généré</p>
+    <h1 class="matchup">
+        <span>{{ result.team1 }}</span>
+        <span class="matchup-vs">vs</span>
+        <span>{{ result.team2 }}</span>
+    </h1>
+    <p class="neutral-note">
+        {% if result.neutral %}Match joué en terrain neutre{% else %}{{ result.team1 }} joue à domicile{% endif %}
+    </p>
+
+    <div class="scoreboard">
+        <div class="scoreboard-team">
+            <p class="scoreboard-name">{{ result.team1 }}</p>
+            <div class="flip-digit flip-in"><span>{{ result.score1 }}</span></div>
+        </div>
+        <div class="scoreboard-sep">—</div>
+        <div class="scoreboard-team">
+            <p class="scoreboard-name">{{ result.team2 }}</p>
+            <div class="flip-digit flip-in"><span>{{ result.score2 }}</span></div>
+        </div>
+    </div>
+
+    <p class="winner-banner">
+        🏆 Résultat le plus probable&nbsp;:
+        <strong>{% if result.winner == "Match nul" %}Match nul{% else %}{{ result.winner }}{% endif %}</strong>
+    </p>
+
+    <div class="proba-panel">
+        <p class="eyebrow">Probabilités</p>
+        <div class="proba-row">
+            <span class="proba-label">Victoire {{ result.team1 }}</span>
+            <div class="proba-track"><div class="proba-fill proba-home" style="width: {{ result.proba_team1 }}%;"></div></div>
+            <span class="proba-value">{{ result.proba_team1 }}%</span>
+        </div>
+        <div class="proba-row">
+            <span class="proba-label">Match nul</span>
+            <div class="proba-track"><div class="proba-fill proba-draw" style="width: {{ result.proba_draw }}%;"></div></div>
+            <span class="proba-value">{{ result.proba_draw }}%</span>
+        </div>
+        <div class="proba-row">
+            <span class="proba-label">Victoire {{ result.team2 }}</span>
+            <div class="proba-track"><div class="proba-fill proba-away" style="width: {{ result.proba_team2 }}%;"></div></div>
+            <span class="proba-value">{{ result.proba_team2 }}%</span>
+        </div>
+    </div>
+
+    <a href="{% url 'predictor:predict' %}" class="kickoff-btn secondary">
+        <span>Simuler un autre match</span>
+        <span class="kickoff-arrow" aria-hidden="true">→</span>
+    </a>
+</section>
+{% else %}
+<section class="ticket" aria-labelledby="ticket-heading">
+    <div class="ticket-stub">
+        <p class="eyebrow">Coupe du Monde</p>
+        <p class="stub-year">2026</p>
+        <p class="stub-sub">Canada · Mexique · États-Unis</p>
+        <div class="stub-divider" aria-hidden="true"></div>
+        <p class="stub-note">Ce billet donne accès à<br>un pronostic généré par<br>modèle statistique.</p>
+    </div>
+
+    <div class="ticket-perforation" aria-hidden="true"></div>
+
+    <div class="ticket-main">
+        <p class="eyebrow">Simulateur de match</p>
+        <h1 id="ticket-heading">Choisis les deux équipes</h1>
+
+        <form method="post" class="match-form" novalidate>
+            {% csrf_token %}
+
+            <div class="team-row">
+                <div class="team-field">
+                    <label for="{{ form.team1.id_for_label }}">Équipe à domicile</label>
+                    {{ form.team1 }}
+                </div>
+
+                <div class="vs-badge" aria-hidden="true"><span>VS</span></div>
+
+                <div class="team-field">
+                    <label for="{{ form.team2.id_for_label }}">Équipe à l'extérieur</label>
+                    {{ form.team2 }}
+                </div>
+            </div>
+
+            <label class="neutral-toggle">
+                {{ form.neutral }}
+                <span class="toggle-track" aria-hidden="true"></span>
+                <span class="toggle-label">{{ form.neutral.label }}</span>
+            </label>
+
+            {% if form.non_field_errors %}
+                <ul class="errors">
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <button type="submit" class="kickoff-btn">
+                <span>Lancer le pronostic</span>
+                <span class="kickoff-arrow" aria-hidden="true">→</span>
+            </button>
+        </form>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <p class="eyebrow">Comment ça marche</p>
+    <ol>
+        <li><span class="step-num">01</span>Le classement FIFA et les points de chaque équipe sont récupérés automatiquement.</li>
+        <li><span class="step-num">02</span>Un modèle de classification estime la probabilité de victoire, de nul et de défaite.</li>
+        <li><span class="step-num">03</span>Deux modèles distincts estiment le score le plus probable pour chaque équipe.</li>
+    </ol>
+</section>
+{% endif %}
+{% endblock %}

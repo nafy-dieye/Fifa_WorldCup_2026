@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PRONOSTIC26{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'predictor/css/style.css' %}">
+</head>
+<body>
+    <div class="pitch-lines" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a href="{% url 'predictor:predict' %}" class="brand">
+            <span class="brand-mark">⚽</span>
+            <span class="brand-text">PRONOSTIC<span class="brand-year">26</span></span>
+        </a>
+        <nav class="site-nav">
+            <a href="{% url 'predictor:predict' %}">Nouveau match</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="message {{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Prédictions générées par un modèle statistique — à titre informatif uniquement, aucune valeur de pari.</p>
+    </footer>
+</body>
+</html>
