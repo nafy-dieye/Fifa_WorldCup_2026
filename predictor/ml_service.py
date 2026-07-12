@@ -42,22 +42,17 @@ class PredictionError(Exception):
 
 
 def _load():
-    """Charge (si besoin) les modèles et données en mémoire, une seule fois."""
-    if _state["winner_model"] is not None:
-        return
-
-    with _lock:
-        if _state["winner_model"] is not None:
-            return
-
+    if _state["rank"] is None:
         _state["rank"] = joblib.load(os.path.join(ML_DIR, "rank.pkl"))
+        _state["teams"] = sorted(
+            _state["rank"]["country_full"].dropna().unique().tolist()
+        )
+
+    if _state["winner_model"] is None:
         _state["score_data"] = joblib.load(os.path.join(ML_DIR, "score_data.pkl"))
         _state["winner_model"] = joblib.load(os.path.join(ML_DIR, "winner_model.pkl"))
         _state["home_score_model"] = joblib.load(os.path.join(ML_DIR, "home_score_model.pkl"))
         _state["away_score_model"] = joblib.load(os.path.join(ML_DIR, "away_score_model.pkl"))
-        _state["teams"] = sorted(
-            _state["rank"]["country_full"].dropna().unique().tolist()
-        )
 
 
 def get_available_teams():
