@@ -14,7 +14,7 @@ class MatchPredictionForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        teams = ml_service.get_available_teams() or []
+        teams = ml_service.get_available_teams()
 
         choices = [(t, t) for t in teams]
 
