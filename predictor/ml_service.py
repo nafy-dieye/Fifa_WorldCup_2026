@@ -41,17 +41,7 @@ class PredictionError(Exception):
     (ex : équipe absente du classement FIFA / sans historique de matchs)."""
 
 import os
-import gdown
 
-def download_if_missing(file_id, output_path):
-    if not os.path.exists(output_path):
-        url = f"https://drive.google.com/uc?id={file_id}"
-        result = gdown.download(url, output_path, quiet=False)
-
-        if result is None:
-            raise RuntimeError(
-                f"Impossible de télécharger le fichier Google Drive : {file_id}"
-            )
 
 def _load():
     if _state["rank"] is None:
@@ -63,21 +53,8 @@ def _load():
     if _state["winner_model"] is None:
         _state["score_data"] = joblib.load(os.path.join(ML_DIR, "score_data.pkl"))
         _state["winner_model"] = joblib.load(os.path.join(ML_DIR, "winner_model.pkl"))
-        home_path = os.path.join(ML_DIR, "home_score_model.pkl")
-        away_path = os.path.join(ML_DIR, "away_score_model.pkl")
-
-        download_if_missing(
-            "14jtG794q57jOWAOIzU3J-I-X4Z3JrcIy",
-            home_path
-        )
-
-        download_if_missing(
-            "1NuizrQRA_YSXJVfL7pvZAB5VRAgQePAT",
-            away_path
-        )
-
-        _state["home_score_model"] = joblib.load(home_path)
-        _state["away_score_model"] = joblib.load(away_path)
+        _state["home_score_model"] = joblib.load(os.path.join(ML_DIR, "home_score_model.pkl"))
+        _state["away_score_model"] = joblib.load(os.path.join(ML_DIR, "away_score_model.pkl"))
 
 
 def get_available_teams():
